@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #0c1428;
+  --color-navy-900: #101c38;
+  --color-navy-800: #182b52;
+  --color-navy-700: #223b6c;
+  --color-navy-50: #eef2f9;
+
+  --color-crimson-700: #841628;
+  --color-crimson-600: #a91d34;
+  --color-crimson-500: #c41e3a;
+  --color-crimson-400: #db3852;
+  --color-crimson-100: #fbe3e6;
+  --color-crimson-50: #fdf2f4;
+
+  --color-gold-800: #6b4c16;
+  --color-gold-700: #8a6420;
+  --color-gold-600: #a97f2c;
+  --color-gold-500: #c89b3c;
+  --color-gold-400: #d9b563;
+  --color-gold-300: #e6c988;
+  --color-gold-200: #f0e0b6;
+  --color-gold-100: #f7edd3;
+  --color-gold-50: #fcf8ee;
+
+  --color-parchment-50: #fdfbf6;
+  --color-parchment-100: #f8f2e6;
+
+  --color-ink-900: #14171d;
+  --color-ink-800: #252932;
+  --color-ink-700: #3a3f4a;
+  --color-ink-600: #505663;
+  --color-ink-500: #656b78;
+  --color-ink-400: #8a909e;
+  --color-ink-300: #b2b7c2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-parchment-50);
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-crimson-500);
+    color: var(--color-parchment-50);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 3px;
+  }
+}
+
+.shield-clip {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 72%, 50% 100%, 0% 72%);
+}
+
+.notch-corner {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+}
+
+.text-stroke-gold {
+  -webkit-text-stroke: 1px var(--color-gold-500);
+}
+
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  transform-origin: 100%;
+  background-color: currentColor;
+  width: 100%;
+  height: 1px;
+  transition: transform 0.3s;
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  transform: scaleX(0);
+}
+
+.link-underline:hover::after,
+.link-underline[data-active="true"]::after {
+  transform-origin: 0;
+  transform: scaleX(1);
+}
+
+.crest-stripes {
+  background-image: repeating-linear-gradient(
+    135deg,
+    #c89b3c17 0,
+    #c89b3c17 10px,
+    transparent 10px,
+    transparent 26px
+  );
+}
+
+.bg-grain::before {
+  content: "";
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: absolute;
+  inset: 0;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate(0);
+  }
+  to {
+    transform: translate(-50%);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-marquee {
+  animation: 32s linear infinite marquee;
+}
+
+.animate-marquee-slow {
+  animation: 60s linear infinite marquee;
+}
+
+.animate-float-slow {
+  animation: 6s ease-in-out infinite floatSlow;
+}
+
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(217, 181, 99, 0.14),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.card-shine:hover::before {
+  animation: 0.85s ease-out shimmerSweep;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-marquee-slow,
+  .animate-float-slow {
+    animation: none;
+  }
+
+  *,
+  ::before,
+  ::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
