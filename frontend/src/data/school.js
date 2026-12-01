@@ -327,6 +327,7 @@ export const BRANCHES = [
       "Annual Sports Meet (Udaan)",
     ],
     mapEmbedQuery: "Hillwoods Academy, Saket Nagar, Deoria, Uttar Pradesh 274001",
+    website: "https://hillwoodsacademy2.vercel.app/",
     isMain: true,
   },
   {
@@ -353,6 +354,7 @@ export const BRANCHES = [
       "Festive & Cultural Events",
     ],
     mapEmbedQuery: "Hillwoods Academy, CC Road, Uma Nagar, Deoria, Uttar Pradesh 274001",
+    website: "https://hillwoodacademy.vercel.app/",
     isMain: false,
   },
   {
@@ -374,6 +376,7 @@ export const BRANCHES = [
       "Comprehensive Academic & Moral Growth",
     ],
     mapEmbedQuery: "Musaila Khurd, Deoria, Uttar Pradesh",
+    website: "https://msacademy-ms.vercel.app/",
     isMain: false,
   },
 ];

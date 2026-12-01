@@ -1144,7 +1144,7 @@ function BranchesSection() {
                     </div>
                   )}
 
-                  <div className="mt-6 flex items-center gap-3">
+                  <div className="mt-6 flex flex-col gap-2.5">
                     <Link
                       to="/admissions"
                       className={buttonClasses(
@@ -1154,6 +1154,20 @@ function BranchesSection() {
                     >
                       Inquire for this Branch
                     </Link>
+                    {branch.website && (
+                      <a
+                        href={branch.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={buttonClasses(
+                          "outline-dark",
+                          "w-full justify-center py-2.5 text-xs"
+                        )}
+                      >
+                        <span>Visit Branch Website</span>
+                        <ExternalLink size={13} />
+                      </a>
+                    )}
                   </div>
                 </div>
               </motion.div>

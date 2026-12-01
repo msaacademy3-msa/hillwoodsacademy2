@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Clock, Loader2, MapPin, Phone } from "lucide-react";
+import {
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+  Loader2,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import { PageBanner } from "../components/Layout";
 import { PageTransition, Reveal, usePageTitle } from "../components/Motion";
 import { buttonClasses } from "../components/ui";
@@ -317,6 +324,15 @@ export default function ContactPage() {
                     +91 86010 07103
                   </a>
                 </div>
+                <a
+                  href="https://hillwoodsacademy2.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 font-semibold text-crimson-600 hover:underline"
+                >
+                  <span>Visit Website</span>
+                  <ExternalLink size={12} />
+                </a>
               </div>
             </motion.div>
 
@@ -349,6 +365,15 @@ export default function ContactPage() {
                     +91 77030 17300
                   </a>
                 </div>
+                <a
+                  href="https://hillwoodacademy.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 font-semibold text-crimson-600 hover:underline"
+                >
+                  <span>Visit Website</span>
+                  <ExternalLink size={12} />
+                </a>
               </div>
             </motion.div>
 
@@ -381,6 +406,15 @@ export default function ContactPage() {
                     msacademy200@gmail.com
                   </a>
                 </div>
+                <a
+                  href="https://msacademy-ms.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 font-semibold text-crimson-600 hover:underline"
+                >
+                  <span>Visit Website</span>
+                  <ExternalLink size={12} />
+                </a>
               </div>
             </motion.div>
           </div>
