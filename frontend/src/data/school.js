@@ -227,19 +227,19 @@ export const TIMELINE_MILESTONES = [
 
 export const LEADERSHIP_TEAM = [
   {
+    name: "Anand Srivastava (Sonu)",
+    role: "Managing Director",
+    bio: "Guides the vision, growth, and institutional excellence of Hillwoods Academy across all branches in Deoria.",
+  },
+  {
+    name: "Er. Anurag Shankar",
+    role: "Administrator",
+    bio: "Oversees campus administration, infrastructure, smart-class operations, and smooth day-to-day governance at Saket Nagar 3rd Branch.",
+  },
+  {
     name: "Dr. Meera Srivastava",
     role: "Principal",
     bio: "Twenty-two years in CBSE education, leading Hillwoods with a focus on teacher mentorship and student care.",
-  },
-  {
-    name: "Rajeev Nath Tiwari",
-    role: "Vice Principal, Academics",
-    bio: "Oversees curriculum design, smart-class integration, and academic readiness across all branches.",
-  },
-  {
-    name: "Sunita Pandey",
-    role: "Head of Saket Nagar Wing",
-    bio: "Guides the Saket Nagar 3rd Branch experience, from Montessori early-years discovery to middle school milestones.",
   },
 ];
 
